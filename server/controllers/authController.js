@@ -12,7 +12,7 @@ exports.register = async (req, res) => {
     const exists = await User.findOne({ email });
     if (exists) return res.status(400).json({ msg: 'Email sudah terdaftar' });
     const hashed = await bcrypt.hash(password, 10);
-    await User.create({ name, email, password: hashed });
+    await User.create({ name, email, password: hashed, role: 'Murid' });
     return res.status(201).json({ msg: 'Registrasi berhasil' });
   } catch (err) {
     return res.status(500).json({ msg: err.message });
@@ -28,10 +28,16 @@ exports.login = async (req, res) => {
     if (!user || !user.password || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({ msg: 'Email atau password salah' });
     }
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user._id, email: user.email, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
     return res.json({
       token,
-      user: { name: user.name, email: user.email, githubConnected: Boolean(user.githubId) }
+      user: {
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isDemo: user.isDemo,
+        githubConnected: Boolean(user.githubId)
+      }
     });
   } catch (err) {
     return res.status(500).json({ msg: err.message });

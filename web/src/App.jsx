@@ -8,10 +8,6 @@ import TambahMateri from './pages/TambahMateri';
 import DetailMateri from './pages/DetailMateri';
 import VideoPembelajaran from './pages/VideoPembelajaran';
 import ProgresPembelajaran from './pages/ProgresPembelajaran';
-import GitHubCallback from './pages/GitHubCallback';
-import GitHubProfile from './pages/GitHubProfile';
-import TrendingRepositories from './pages/TrendingRepositories';
-import RepositoryDetail from './pages/RepositoryDetail';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import './App.css';
@@ -35,10 +31,8 @@ export default function App() {
         <Link to="/" className="logo">LSP Student</Link>
         <div className="nav-links">
           <Link to="/">Beranda</Link>
-          <Link to="/github/explore">Jelajah GitHub</Link>
           {user ? (
             <>
-              <Link to="/github/profile">Repositori Saya</Link>
               <Link to="/profile">Dashboard</Link>
               <button className="nav-action" type="button" onClick={signOut}>Keluar</button>
             </>
@@ -56,15 +50,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/auth/github/callback" element={<GitHubCallback />} />
-          <Route path="/github/explore" element={<TrendingRepositories />} />
-          <Route path="/github/repo/:owner/:name" element={<RepositoryDetail />} />
-          <Route path="/github/profile" element={<PrivatePage><GitHubProfile /></PrivatePage>} />
           <Route path="/profile" element={<PrivatePage><Profile /></PrivatePage>} />
-          <Route path="/materi-pembelajaran" element={<PrivatePage><MateriPembelajaran /></PrivatePage>} />
+          <Route path="/materi-pembelajaran" element={<MateriPembelajaran />} />
           <Route path="/detail-materi/:id" element={<PrivatePage><DetailMateri /></PrivatePage>} />
-          <Route path="/video-pembelajaran" element={<PrivatePage><VideoPembelajaran /></PrivatePage>} />
-          <Route path="/progres-pembelajaran" element={<PrivatePage><ProgresPembelajaran /></PrivatePage>} />
+          <Route path="/video-pembelajaran" element={<VideoPembelajaran />} />
+          <Route path="/progres-pembelajaran" element={<ProgresPembelajaran />} />
           <Route path="/tambah-materi" element={<PrivatePage><TambahMateri /></PrivatePage>} />
         </Routes>
       </main>

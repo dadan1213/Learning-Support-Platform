@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../services/api';
 
 const TambahMateri = () => {
   const [formData, setFormData] = useState({
@@ -11,11 +12,14 @@ const TambahMateri = () => {
   
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simpan ke database/API
-    console.log('Materi baru:', formData);
-    navigate('/materi-pembelajaran');
+    try {
+      await api.post('/materials', formData);
+      navigate('/materi-pembelajaran');
+    } catch (error) {
+      window.alert(error.response?.data?.msg || 'Gagal menyimpan materi.');
+    }
   };
 
   return (

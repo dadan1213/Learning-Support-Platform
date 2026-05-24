@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "check": "node --check index.js && node --check routes/github.js && node --check routes/github-api.js && node --check controllers/authController.js",
+    "check": "node --check index.js && node --check config/db.js && node --check config/seed.js && node --check routes/materials.js && node --check routes/learning.js && node --check routes/github.js && node --check routes/github-api.js && node --check controllers/authController.js && node --check controllers/materialController.js && node --check controllers/learningController.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

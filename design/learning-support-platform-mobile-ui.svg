@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3160" height="970" viewBox="0 0 3160 970">
+  <defs>
+    <style>
+      .canvas { fill: #eef2ff; }
+      .phone { fill: #f5f7fb; stroke: #dbe3ef; stroke-width: 1; }
+      .nav { fill: #f0f0f3; }
+      .white { fill: #ffffff; }
+      .border { stroke: #e2e8f0; stroke-width: 1; }
+      .primary { fill: #4f46e5; }
+      .primary-soft { fill: #eef2ff; }
+      .ink { fill: #111827; }
+      .muted { fill: #64748b; }
+      .blue { fill: #4f46e5; }
+      .green { fill: #059669; }
+      .red { fill: #dc2626; }
+      .hero { fill: #111827; }
+      .title { font: 800 26px Inter, Arial, sans-serif; fill: #111827; }
+      .title-light { font: 800 26px Inter, Arial, sans-serif; fill: #ffffff; }
+      .h2 { font: 700 17px Inter, Arial, sans-serif; fill: #111827; }
+      .body { font: 400 13px Inter, Arial, sans-serif; fill: #64748b; }
+      .body-light { font: 400 13px Inter, Arial, sans-serif; fill: #d1d5db; }
+      .label { font: 700 11px Inter, Arial, sans-serif; fill: #4f46e5; letter-spacing: .4px; }
+      .label-light { font: 700 11px Inter, Arial, sans-serif; fill: #93c5fd; letter-spacing: .4px; }
+      .button { font: 700 14px Inter, Arial, sans-serif; fill: #ffffff; }
+      .button-dark { font: 700 14px Inter, Arial, sans-serif; fill: #111827; }
+      .navtext { font: 500 12px Inter, Arial, sans-serif; fill: #475569; }
+      .brand { font: 700 11px Inter, Arial, sans-serif; fill: #111827; }
+      .small { font: 500 11px Inter, Arial, sans-serif; fill: #64748b; }
+      .chip { font: 700 11px Inter, Arial, sans-serif; fill: #4f46e5; }
+      .screen-name { font: 700 14px Inter, Arial, sans-serif; fill: #334155; }
+    </style>
+    <g id="topnav">
+      <rect x="0" y="0" width="390" height="58" class="nav"/>
+      <text x="14" y="34" class="brand">Learning Support Platform</text>
+      <text x="213" y="34" class="navtext">Home</text>
+      <text x="267" y="34" class="navtext">Login</text>
+      <text x="321" y="34" class="navtext">Register</text>
+    </g>
+    <g id="card">
+      <rect width="358" height="76" rx="14" class="white border"/>
+    </g>
+  </defs>
+
+  <rect width="3160" height="970" class="canvas"/>
+  <text x="40" y="32" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">Learning Support Platform / Mobile UI Screens</text>
+  <text x="40" y="55" class="body">Design reference based on Expo mobile web application - iPhone 14 Pro Max viewport 390 x 844</text>
+
+  <!-- Home -->
+  <g transform="translate(40 94)">
+    <text y="-16" class="screen-name">01 Home</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <rect x="16" y="78" width="358" height="254" rx="22" class="hero"/>
+    <text x="36" y="110" class="label-light">LEARNING SUPPORT PLATFORM</text>
+    <text x="36" y="146" class="title-light">Belajar lebih mudah</text>
+    <text x="36" y="178" class="title-light">dengan materi pilihan.</text>
+    <text x="36" y="207" class="body-light">Akses materi, video pembelajaran, dan</text>
+    <text x="36" y="227" class="body-light">pantau progres belajar dari perangkat mobile.</text>
+    <rect x="36" y="249" width="318" height="43" rx="12" class="primary"/>
+    <text x="161" y="276" class="button">Buka Materi</text>
+    <text x="16" y="365" class="h2">Produk belajar tersedia</text>
+    <g transform="translate(16 387)">
+      <use href="#card"/>
+      <text x="16" y="29" class="h2">Materi Pembelajaran</text>
+      <text x="16" y="52" class="body">Pilih mata pelajaran dan lihat modul.</text>
+    </g>
+    <g transform="translate(16 475)">
+      <use href="#card"/>
+      <text x="16" y="29" class="h2">Progres Pembelajaran</text>
+      <text x="16" y="52" class="body">Pantau data progres siswa demo.</text>
+    </g>
+    <g transform="translate(16 563)">
+      <use href="#card"/>
+      <text x="16" y="29" class="h2">Video Pembelajaran</text>
+      <text x="16" y="52" class="body">Temukan video pendamping materi.</text>
+    </g>
+  </g>
+
+  <!-- Login -->
+  <g transform="translate(480 94)">
+    <text y="-16" class="screen-name">02 Login</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <text x="22" y="184" class="label">LEARNING SUPPORT PLATFORM</text>
+    <text x="22" y="222" class="title">Masuk untuk belajar</text>
+    <text x="22" y="250" class="body">Kelola materi dan pantau progres pembelajaran Anda.</text>
+    <rect x="22" y="276" width="346" height="48" rx="12" class="white border"/>
+    <text x="38" y="305" font-family="Inter,Arial,sans-serif" font-size="13" fill="#111827">murid@lsp.test</text>
+    <rect x="22" y="338" width="346" height="48" rx="12" class="white border"/>
+    <text x="38" y="367" font-family="Inter,Arial,sans-serif" font-size="16" fill="#111827">********</text>
+    <rect x="22" y="400" width="346" height="48" rx="12" class="primary"/>
+    <text x="174" y="430" class="button">Masuk</text>
+    <rect x="22" y="470" width="346" height="177" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="36" y="496" class="h2">Akun Demo</text>
+    <rect x="36" y="510" width="318" height="54" rx="10" class="white border"/>
+    <text x="48" y="532" class="h2">Admin</text>
+    <text x="48" y="551" class="small">admin@lsp.test</text>
+    <text x="293" y="542" class="chip">admin123</text>
+    <rect x="36" y="576" width="318" height="54" rx="10" class="white border"/>
+    <text x="48" y="598" class="h2">Murid</text>
+    <text x="48" y="617" class="small">murid@lsp.test</text>
+    <text x="294" y="608" class="chip">murid123</text>
+    <text x="124" y="685" class="chip">Belum punya akun? Daftar</text>
+  </g>
+
+  <!-- Profile -->
+  <g transform="translate(920 94)">
+    <text y="-16" class="screen-name">03 Profile</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <rect x="16" y="78" width="358" height="193" rx="18" class="white border"/>
+    <rect x="166" y="99" width="58" height="58" rx="19" class="primary"/>
+    <text x="185" y="137" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="800" fill="#fff">D</text>
+    <text x="143" y="182" class="label">DASHBOARD MURID</text>
+    <text x="74" y="216" class="title">Halo, Dadan Hamdani</text>
+    <text x="146" y="242" class="body">murid@lsp.test</text>
+    <g transform="translate(16 284)">
+      <use href="#card"/>
+      <text x="17" y="30" class="h2">Materi Pembelajaran</text>
+      <text x="17" y="54" class="body">Lihat modul belajar yang tersedia.</text>
+    </g>
+    <g transform="translate(16 372)">
+      <use href="#card"/>
+      <text x="17" y="30" class="h2">Progres Pembelajaran</text>
+      <text x="17" y="54" class="body">Pantau penyelesaian belajar.</text>
+    </g>
+    <rect x="16" y="474" width="358" height="48" rx="12" fill="none" stroke="#fca5a5"/>
+    <text x="175" y="504" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" class="red">Keluar</text>
+  </g>
+
+  <!-- Materi -->
+  <g transform="translate(1360 94)">
+    <text y="-16" class="screen-name">04 Materi</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <text x="16" y="105" class="label">DATA DEMO</text>
+    <text x="16" y="140" class="title">Materi Pembelajaran</text>
+    <text x="16" y="166" class="body">Pilih materi untuk melihat rincian setelah login.</text>
+    <g transform="translate(16 190)">
+      <rect width="358" height="144" rx="16" class="white border"/>
+      <rect x="15" y="15" width="70" height="24" rx="12" class="primary-soft"/>
+      <text x="25" y="31" class="chip">Eksakta</text>
+      <rect x="292" y="15" width="50" height="24" rx="12" fill="#f1f5f9"/>
+      <text x="305" y="31" class="small">SMP</text>
+      <text x="15" y="67" class="h2">Matematika Dasar</text>
+      <text x="15" y="89" class="body">Pahami operasi hitung dan bentuk aljabar.</text>
+      <text x="15" y="112" class="small">Pengajar: Ibu Ratna</text>
+      <text x="15" y="132" class="chip">12 modul pembelajaran</text>
+    </g>
+    <g transform="translate(16 346)">
+      <rect width="358" height="144" rx="16" class="white border"/>
+      <rect x="15" y="15" width="84" height="24" rx="12" fill="#ecfdf5"/>
+      <text x="25" y="31" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#059669">Bahasa</text>
+      <rect x="292" y="15" width="50" height="24" rx="12" fill="#f1f5f9"/>
+      <text x="305" y="31" class="small">SMP</text>
+      <text x="15" y="67" class="h2">Bahasa Indonesia</text>
+      <text x="15" y="89" class="body">Menulis teks deskripsi secara runtut.</text>
+      <text x="15" y="112" class="small">Pengajar: Pak Arif</text>
+      <text x="15" y="132" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#059669">8 modul pembelajaran</text>
+    </g>
+  </g>
+
+  <!-- Progres -->
+  <g transform="translate(1800 94)">
+    <text y="-16" class="screen-name">05 Progres</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <text x="16" y="105" class="label">DATA DEMO SISWA</text>
+    <text x="16" y="140" class="title">Progres Pembelajaran</text>
+    <text x="16" y="166" class="body">Dadan Hamdani, kelas IX-A</text>
+    <rect x="16" y="188" width="171" height="85" rx="14" class="white border"/>
+    <text x="30" y="214" class="small">Rata-rata progres</text>
+    <text x="30" y="250" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="#4f46e5">68%</text>
+    <rect x="203" y="188" width="171" height="85" rx="14" class="white border"/>
+    <text x="217" y="214" class="small">Modul selesai</text>
+    <text x="217" y="250" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="#059669">36/52</text>
+    <g transform="translate(16 289)">
+      <rect width="358" height="101" rx="14" class="white border"/>
+      <text x="15" y="29" class="h2">Matematika Dasar</text>
+      <rect x="277" y="13" width="66" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="288" y="32" class="small">Nilai 86</text>
+      <text x="15" y="59" class="small">9/12 modul</text>
+      <text x="314" y="59" class="small">75%</text>
+      <rect x="15" y="73" width="328" height="8" rx="4" fill="#e2e8f0"/>
+      <rect x="15" y="73" width="246" height="8" rx="4" class="primary"/>
+    </g>
+    <g transform="translate(16 402)">
+      <rect width="358" height="101" rx="14" class="white border"/>
+      <text x="15" y="29" class="h2">Bahasa Indonesia</text>
+      <rect x="277" y="13" width="66" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="288" y="32" class="small">Nilai 90</text>
+      <text x="15" y="59" class="small">7/8 modul</text>
+      <text x="314" y="59" class="small">88%</text>
+      <rect x="15" y="73" width="328" height="8" rx="4" fill="#e2e8f0"/>
+      <rect x="15" y="73" width="289" height="8" rx="4" class="green"/>
+    </g>
+  </g>
+
+  <!-- Video -->
+  <g transform="translate(2240 94)">
+    <text y="-16" class="screen-name">06 Video</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <text x="16" y="105" class="label">DATA DEMO</text>
+    <text x="16" y="140" class="title">Video Pembelajaran</text>
+    <text x="16" y="166" class="body">Video pendamping materi untuk siswa.</text>
+    <rect x="16" y="186" width="74" height="34" rx="17" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="33" y="208" class="chip">Semua</text>
+    <rect x="98" y="186" width="60" height="34" rx="17" class="white border"/>
+    <text x="118" y="208" class="small">SMP</text>
+    <rect x="166" y="186" width="60" height="34" rx="17" class="white border"/>
+    <text x="186" y="208" class="small">SMA</text>
+    <rect x="16" y="240" width="358" height="204" rx="16" class="white border"/>
+    <rect x="16" y="240" width="358" height="120" rx="16" fill="#eef2ff"/>
+    <rect x="165" y="277" width="60" height="42" rx="21" class="white"/>
+    <text x="184" y="303" class="chip">Play</text>
+    <rect x="318" y="327" width="43" height="23" rx="5" class="hero"/>
+    <text x="326" y="343" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff">12:30</text>
+    <rect x="31" y="377" width="65" height="22" rx="11" class="primary-soft"/>
+    <text x="41" y="392" class="chip">Eksakta</text>
+    <text x="31" y="423" class="h2">Pengenalan Aljabar Dasar</text>
+    <rect x="16" y="458" width="358" height="204" rx="16" class="white border"/>
+    <rect x="16" y="458" width="358" height="120" rx="16" fill="#ecfdf5"/>
+    <rect x="165" y="495" width="60" height="42" rx="21" class="white"/>
+    <text x="184" y="521" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#059669">Play</text>
+    <text x="31" y="641" class="h2">Menulis Teks Deskripsi</text>
+  </g>
+
+  <!-- Detail Materi -->
+  <g transform="translate(2680 94)">
+    <text y="-16" class="screen-name">07 Detail Materi</text>
+    <rect width="390" height="844" rx="24" class="phone"/>
+    <use href="#topnav"/>
+    <rect x="16" y="78" width="358" height="198" rx="18" class="white border"/>
+    <text x="36" y="112" class="chip">Eksakta  |  SMP</text>
+    <text x="36" y="149" class="title">Matematika Dasar</text>
+    <text x="36" y="179" class="body">Pahami operasi hitung dan bentuk</text>
+    <text x="36" y="199" class="body">aljabar melalui latihan singkat.</text>
+    <text x="36" y="235" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#111827">Pengajar: Ibu Ratna</text>
+    <rect x="16" y="290" width="358" height="308" rx="18" class="white border"/>
+    <text x="36" y="326" class="h2">Tentang materi</text>
+    <text x="36" y="353" class="body">Materi ini membantu siswa memahami</text>
+    <text x="36" y="373" class="body">pelajaran secara bertahap.</text>
+    <text x="36" y="413" class="h2">Modul awal</text>
+    <circle cx="51" cy="450" r="14" class="primary"/>
+    <text x="48" y="454" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">1</text>
+    <text x="78" y="455" class="body">Pendahuluan dan tujuan belajar</text>
+    <circle cx="51" cy="493" r="14" class="primary"/>
+    <text x="48" y="497" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">2</text>
+    <text x="78" y="498" class="body">Konsep dasar</text>
+    <circle cx="51" cy="536" r="14" class="primary"/>
+    <text x="48" y="540" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">3</text>
+    <text x="78" y="541" class="body">Latihan mandiri</text>
+  </g>
+</svg>

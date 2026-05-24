@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import GitHubLoginButton from '../components/GitHubLoginButton';
 import { useAuth } from '../context/AuthContext';
 
 export default function Profile() {
@@ -9,28 +8,17 @@ export default function Profile() {
       <div className="dashboard-header">
         <div className="avatar">{user.name.charAt(0).toUpperCase()}</div>
         <div>
-          <p className="eyebrow">Dashboard siswa</p>
+          <p className="eyebrow">Dashboard {user.role || 'Siswa'}</p>
           <h1>Halo, {user.name}</h1>
-          <p className="muted">{user.email}</p>
+          <p className="muted">{user.email}{user.isDemo ? ' | Akun demo' : ''}</p>
         </div>
       </div>
       <div className="dashboard-grid">
-        <DashboardCard title="Materi Pembelajaran" text="Lanjutkan modul dasar dan video pendamping." to="/materi-pembelajaran" />
-        <DashboardCard title="Progres Belajar" text="Pantau penyelesaian learning path Anda." to="/progres-pembelajaran" />
-        <DashboardCard title="Project Discovery" text="Temukan proyek GitHub untuk praktik." to="/github/explore" />
-        {user.githubConnected && (
-          <DashboardCard title="Repositori Saya" text="Lihat repository GitHub yang baru diperbarui." to="/github/profile" />
-        )}
+        <DashboardCard title="Materi Pembelajaran" text="Lanjutkan modul dasar dan materi pendamping." to="/materi-pembelajaran" />
+        <DashboardCard title="Progres Belajar" text="Pantau penyelesaian jalur belajar Anda." to="/progres-pembelajaran" />
+        <DashboardCard title="Video Pembelajaran" text="Pelajari topik melalui video pilihan." to="/video-pembelajaran" />
+        <DashboardCard title="Tambah Materi" text="Tambahkan konten pembelajaran baru." to="/tambah-materi" />
       </div>
-      {!user.githubConnected && (
-        <div className="connect-card">
-          <div>
-            <h2>Hubungkan GitHub</h2>
-            <p className="muted">Akses repository publik Anda dan jadikan issue sebagai latihan belajar.</p>
-          </div>
-          <GitHubLoginButton />
-        </div>
-      )}
     </section>
   );
 }

@@ -1,154 +1,520 @@
-/* --- VARIABEL WARNA --- */
 :root {
-  --primary-color: #6366f1;
-  --secondary-color: #a855f7;
-  --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
-  --text-dark: #1f2937;
-  --text-gray: #6b7280;
+  --primary-color: #4f46e5;
+  --secondary-color: #7c3aed;
+  --text-dark: #111827;
+  --text-gray: #64748b;
+  --border: #e2e8f0;
+  --surface: #ffffff;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  --card-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: var(--bg-gradient);
   color: var(--text-dark);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-container {
   min-height: 100vh;
 }
 
-/* --- NAVBAR --- */
 .navbar {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 1rem 5%;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding: 1rem max(calc((100% - 1200px) / 2), 1.25rem);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 10;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 800;
   background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.4rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .nav-links {
-  display: flex;
-  gap: 2rem;
   align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
 }
 
 .nav-links a {
-  text-decoration: none;
   color: var(--text-dark);
   font-weight: 500;
-  transition: 0.3s;
 }
 
-.nav-links a:hover { color: var(--primary-color); }
+.nav-links a:hover {
+  color: var(--primary-color);
+}
 
-.btn-register {
-  padding: 0.6rem 1.5rem;
+.btn-register,
+.primary-link {
   background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border: 0;
+  border-radius: 999px;
   color: white !important;
-  border-radius: 50px;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.35rem;
 }
 
-/* --- CONTAINER --- */
-.app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+.nav-action {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.55rem 1rem;
 }
 
 .main-content {
-  flex: 1;
-  /* INI PENTING: Membuat form berada di TENGAH layar */
-  display: flex;
-  justify-content: center; 
-  align-items: center;
-  padding: 2rem;
+  margin: 0 auto;
+  max-width: 1240px;
+  min-height: calc(100vh - 70px);
+  padding: clamp(1.5rem, 4vw, 3rem) 1.25rem;
 }
 
-/* --- STYLING FORM LOGIN / REGISTER --- */
-
-/* 1. Kartu Putih dengan Bayangan */
-.auth-card {
-  background: white;
-  padding: 3rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+.home,
+.dashboard,
+.github-page,
+.repo-detail {
+  margin: 0 auto;
+  max-width: 1120px;
   width: 100%;
-  max-width: 450px; /* Membatasi lebar agar tidak terlalu lebar di desktop */
-  animation: slideUp 0.5s ease;
 }
 
-.auth-card h2 {
-  text-align: center;
-  margin-bottom: 2rem;
+.hero {
+  max-width: 760px;
+  padding: clamp(1.5rem, 8vw, 5rem) 0 3.5rem;
+}
+
+.eyebrow {
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
   color: var(--text-dark);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+  margin-bottom: 1.3rem;
 }
 
-/* 2. Group Label dan Input */
+.lead {
+  color: var(--text-gray);
+  font-size: 1.08rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.secondary-link {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.75rem 1.35rem;
+}
+
+.feature-grid,
+.dashboard-grid,
+.repo-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.feature-card,
+.dashboard-card,
+.repo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.feature-card:hover,
+.dashboard-card:hover,
+.repo-card:hover {
+  border-color: #c7d2fe;
+  transform: translateY(-3px);
+}
+
+.feature-card h2,
+.dashboard-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card p,
+.dashboard-card p {
+  color: var(--text-gray);
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+}
+
+.feature-card span,
+.dashboard-card span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--card-shadow);
+  margin: 2rem auto;
+  max-width: 450px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.auth-card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.muted {
+  color: var(--text-gray);
+  line-height: 1.55;
+}
+
+.auth-card .muted {
+  margin-bottom: 1.75rem;
+}
+
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
 }
 
 .form-group label {
+  color: var(--text-dark);
   display: block;
-  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.form-group input,
+.search-form input {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font: inherit;
+  outline: 0;
+  padding: 0.8rem 0.9rem;
+  width: 100%;
+}
+
+.form-group input:focus,
+.search-form input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.btn-submit {
+  background: var(--primary-color);
+  border: 0;
+  border-radius: 11px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  margin-top: 0.4rem;
+  padding: 0.85rem;
+  width: 100%;
+}
+
+.btn-submit:disabled,
+.github-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.divider {
+  border-top: 1px solid var(--border);
+  margin: 1.7rem 0;
+  position: relative;
+  text-align: center;
+}
+
+.divider span {
+  background: white;
+  color: var(--text-gray);
+  padding: 0 0.7rem;
+  position: relative;
+  top: -0.7rem;
+}
+
+.github-button {
+  align-items: center;
+  background: #111827;
+  border: 0;
+  border-radius: 11px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-weight: 600;
+  gap: 0.7rem;
+  justify-content: center;
+  padding: 0.85rem;
+  width: 100%;
+}
+
+.hint {
+  color: #b45309;
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+}
+
+.auth-footer {
+  color: var(--text-gray);
+  margin-top: 1.6rem;
+  text-align: center;
+}
+
+.auth-footer a,
+.status-panel a {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.alert {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  color: #be123c;
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+}
+
+.status-panel {
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  margin: 3rem auto;
+  max-width: 550px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.dashboard-header {
+  align-items: center;
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2.4rem;
+}
+
+.avatar {
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 18px;
+  color: white;
+  display: flex;
+  font-size: 2rem;
+  font-weight: 700;
+  height: 72px;
+  justify-content: center;
+  width: 72px;
+}
+
+.connect-card,
+.github-profile,
+.task-panel {
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding: 1.5rem;
+}
+
+.connect-card .github-button {
+  width: auto;
+}
+
+.explore-header {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+
+.explore-header h1,
+.repo-detail h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.7rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem 1rem;
+  text-transform: capitalize;
+}
+
+.filter.active {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.github-profile {
+  justify-content: flex-start;
+  margin: 0 0 2.5rem;
+}
+
+.github-profile img {
+  border-radius: 50%;
+  height: 96px;
+  width: 96px;
+}
+
+.stats {
+  color: var(--text-gray);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  margin: 1.1rem 0;
+}
+
+.stats strong {
   color: var(--text-dark);
 }
 
-/* 3. Input Field yang Lebar */
-.form-group input {
-  width: 100%;       /* Ini yang membuat input memanjang penuh */
-  padding: 1rem;     /* Memberi jarak dalam */
-  border: 2px solid #e5e7eb;
-  border-radius: 12px;
-  font-size: 1rem;
-  outline: none;
-  transition: 0.3s;
+.section-title {
+  margin-bottom: 1.2rem;
 }
 
-.form-group input:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+.repo-owner {
+  color: var(--text-gray);
+  font-size: 0.84rem;
+  margin-bottom: 0.25rem;
 }
 
-/* 4. Tombol Submit yang Cantik */
-.btn-submit {
-  width: 100%;
-  padding: 1rem;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+.repo-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.7rem;
 }
 
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+.repo-description {
+  color: var(--text-gray);
+  line-height: 1.55;
+  min-height: 3rem;
 }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.repo-meta {
+  color: var(--text-gray);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.back-link {
+  color: var(--primary-color);
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.repo-detail header {
+  margin-bottom: 2.5rem;
+}
+
+.task-panel {
+  align-items: stretch;
+  display: block;
+}
+
+.task-panel h2 {
+  margin-bottom: 0.5rem;
+}
+
+.issue {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+}
+
+.issue p,
+.issue span {
+  color: var(--text-gray);
+  font-size: 0.88rem;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 720px) {
+  .navbar,
+  .github-profile,
+  .connect-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 0.8rem 1rem;
+  }
+
+  .search-form,
+  .issue {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }

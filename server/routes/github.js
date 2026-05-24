@@ -2,56 +2,60 @@ const express = require('express');
 const axios = require('axios');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+
 const router = express.Router();
 
-// GitHub OAuth Callback
 router.post('/callback', async (req, res) => {
   try {
     const { code } = req.body;
-    
-    // Tukar code dengan access token
+    if (!code) return res.status(400).json({ msg: 'Authorization code tidak ditemukan' });
+    if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) {
+      return res.status(503).json({ msg: 'GitHub OAuth belum dikonfigurasi di server' });
+    }
+
     const tokenResponse = await axios.post(
       'https://github.com/login/oauth/access_token',
       {
         client_id: process.env.GITHUB_CLIENT_ID,
         client_secret: process.env.GITHUB_CLIENT_SECRET,
-        code,
+        code
       },
       { headers: { Accept: 'application/json' } }
     );
-
-    const { access_token } = tokenResponse.data;
-
-    // Ambil data user dari GitHub
-    const userResponse = await axios.get('https://api.github.com/user', {
-      headers: { Authorization: `Bearer ${access_token}` },
-    });
-
-    const { login, name, email, avatar_url } = userResponse.data;
-
-    // Simpan atau update user di database
-    let user = await User.findOne({ githubId: login });
-    if (!user) {
-      user = await User.create({
-        name: name || login,
-        email: email || `${login}@github.com`,
-        githubId: login,
-        githubAvatar: avatar_url,
-        githubToken: access_token,
-      });
-    } else {
-      user.githubToken = access_token;
-      await user.save();
+    const { access_token: accessToken } = tokenResponse.data;
+    if (!accessToken) {
+      return res.status(401).json({ msg: tokenResponse.data.error_description || 'Otorisasi GitHub gagal' });
     }
 
-    // Generate JWT token
-    const jwtToken = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: '7d',
-    });
+    const headers = { Authorization: `Bearer ${accessToken}`, Accept: 'application/vnd.github+json' };
+    const userResponse = await axios.get('https://api.github.com/user', { headers });
+    const { id, login, name, avatar_url: avatar } = userResponse.data;
+    let email = userResponse.data.email;
+    if (!email) {
+      const emailsResponse = await axios.get('https://api.github.com/user/emails', { headers });
+      const selected = emailsResponse.data.find(item => item.primary && item.verified)
+        || emailsResponse.data.find(item => item.verified);
+      email = selected?.email;
+    }
+    email = (email || `${login}@users.noreply.github.com`).toLowerCase();
 
-    res.json({ token: jwtToken, name: user.name });
+    let user = await User.findOne({ $or: [{ githubId: String(id) }, { email }] });
+    if (!user) {
+      user = new User({ name: name || login, email });
+    }
+    user.githubId = String(id);
+    user.githubAvatar = avatar;
+    user.githubToken = accessToken;
+    await user.save();
+
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    return res.json({
+      token,
+      user: { name: user.name, email: user.email, avatar: user.githubAvatar, githubConnected: true }
+    });
   } catch (error) {
-    res.status(500).json({ msg: error.message });
+    const message = error.response?.data?.message || 'Gagal login dengan GitHub';
+    return res.status(error.response?.status === 401 ? 401 : 500).json({ msg: message });
   }
 });
 

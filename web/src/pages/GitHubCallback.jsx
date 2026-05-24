@@ -1,50 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 export default function GitHubCallback() {
+  const { completeGitHubLogin } = useAuth();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [params] = useSearchParams();
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+  const exchangeStarted = useRef(false);
+  const code = params.get('code');
+  const state = params.get('state');
+  const expectedState = localStorage.getItem('github_oauth_state');
+  const invalidResponse = !code || !state || state !== expectedState;
 
   useEffect(() => {
-    const handleCallback = async () => {
-      try {
-        const code = searchParams.get('code');
-        const state = searchParams.get('state');
-
-        if (!code) {
-          setError('Tidak ada authorization code');
-          setLoading(false);
-          return;
-        }
-
-        // Kirim code ke backend
-        const response = await api.post('/auth/github/callback', { code });
-        const { token, name } = response.data;
-
-        // Simpan token dan user info
-        localStorage.setItem('token', token);
-        localStorage.setItem('userName', name);
-        localStorage.setItem('isLoggedIn', 'true');
-
-        // Redirect ke home
-        navigate('/');
-      } catch (err) {
-        setError(err.response?.data?.msg || 'Gagal login dengan GitHub');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    handleCallback();
-  }, [searchParams, navigate]);
+    if (invalidResponse || exchangeStarted.current) return;
+    exchangeStarted.current = true;
+    localStorage.removeItem('github_oauth_state');
+    completeGitHubLogin(code)
+      .then(() => navigate('/github/profile', { replace: true }))
+      .catch(requestError => setError(requestError.response?.data?.msg || 'Login GitHub gagal.'));
+  }, [code, completeGitHubLogin, invalidResponse, navigate]);
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px' }}>
-      {loading && <p>Memproses login GitHub...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-    </div>
+    <section className="status-panel">
+      {error || invalidResponse
+        ? <><h1>Login gagal</h1><p className="alert">{error || 'Respons OAuth GitHub tidak valid. Mulai login kembali.'}</p></>
+        : <h1>Menghubungkan akun GitHub...</h1>}
+    </section>
   );
 }
